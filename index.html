@@ -1,0 +1,1120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramadan Health Coach - Fast, Don't Feast</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Libre+Baskerville:wght@400;700&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #8B9D83;
+            --deep-teal: #2C5F5D;
+            --cream: #FBF7F0;
+            --warm-sand: #E8DCC4;
+            --terracotta: #C77B58;
+            --olive: #6B7D5D;
+            --charcoal: #2D3436;
+            --gold-accent: #D4AF37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--warm-sand) 100%);
+            color: var(--charcoal);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        .background-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            background-image: 
+                repeating-linear-gradient(45deg, var(--sage) 0px, var(--sage) 2px, transparent 2px, transparent 10px),
+                repeating-linear-gradient(-45deg, var(--olive) 0px, var(--olive) 2px, transparent 2px, transparent 10px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        header {
+            position: relative;
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(180deg, rgba(44, 95, 93, 0.05) 0%, transparent 100%);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-family: 'Amiri', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            color: var(--deep-teal);
+            margin-bottom: 15px;
+            letter-spacing: -0.02em;
+            position: relative;
+        }
+
+        .bismillah {
+            font-family: 'Amiri', serif;
+            font-size: 1.5rem;
+            color: var(--sage);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            color: var(--terracotta);
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--olive);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .container {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            z-index: 1;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeIn 1.2s ease-out 0.3s both;
+        }
+
+        .tab-button {
+            font-family: 'Libre Baskerville', serif;
+            background: white;
+            border: 2px solid var(--sage);
+            color: var(--deep-teal);
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--sage);
+            transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -1;
+        }
+
+        .tab-button:hover::before,
+        .tab-button.active::before {
+            left: 0;
+        }
+
+        .tab-button:hover,
+        .tab-button.active {
+            color: white;
+            border-color: var(--deep-teal);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(44, 95, 93, 0.2);
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--sage);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(139, 157, 131, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+            border-left-color: var(--terracotta);
+        }
+
+        h2 {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            color: var(--deep-teal);
+            margin-bottom: 25px;
+            border-bottom: 3px solid var(--gold-accent);
+            padding-bottom: 15px;
+            display: inline-block;
+        }
+
+        h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.6rem;
+            color: var(--olive);
+            margin: 30px 0 15px;
+        }
+
+        .principle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .principle-card {
+            background: linear-gradient(135deg, var(--cream) 0%, white 100%);
+            padding: 30px;
+            border: 2px solid var(--warm-sand);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .principle-card::before {
+            content: '✦';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            color: var(--gold-accent);
+            opacity: 0.3;
+        }
+
+        .principle-card:hover {
+            border-color: var(--sage);
+            box-shadow: 0 10px 30px rgba(44, 95, 93, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .principle-card h4 {
+            font-family: 'Libre Baskerville', serif;
+            color: var(--deep-teal);
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .principle-card p {
+            font-size: 1.05rem;
+            color: var(--charcoal);
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 20px 0;
+        }
+
+        li {
+            padding: 12px 0 12px 35px;
+            position: relative;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: var(--terracotta);
+            font-size: 1rem;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, rgba(199, 123, 88, 0.1) 0%, rgba(199, 123, 88, 0.05) 100%);
+            border: 2px solid var(--terracotta);
+            border-left-width: 6px;
+            padding: 25px;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .warning-box::before {
+            content: '⚠';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            opacity: 0.2;
+        }
+
+        .warning-box strong {
+            color: var(--terracotta);
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(139, 157, 131, 0.15) 0%, rgba(139, 157, 131, 0.05) 100%);
+            border: 2px solid var(--sage);
+            border-left-width: 6px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .meal-plan {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border: 3px solid var(--warm-sand);
+        }
+
+        .meal-plan h4 {
+            font-family: 'Amiri', serif;
+            color: var(--deep-teal);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--gold-accent);
+            padding-bottom: 8px;
+        }
+
+        .meal-time {
+            margin: 20px 0;
+            padding: 20px;
+            background: var(--cream);
+            border-left: 4px solid var(--olive);
+        }
+
+        .meal-time strong {
+            color: var(--terracotta);
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .checklist {
+            background: white;
+            padding: 30px;
+            margin: 25px 0;
+            border: 2px solid var(--sage);
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            background: var(--cream);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .checklist-item:hover {
+            background: var(--warm-sand);
+            transform: translateX(5px);
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            margin-right: 15px;
+            cursor: pointer;
+            accent-color: var(--sage);
+        }
+
+        .checklist-item label {
+            font-size: 1.1rem;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(180deg, transparent 0%, rgba(44, 95, 93, 0.05) 100%);
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-quote {
+            font-family: 'Amiri', serif;
+            font-size: 1.4rem;
+            color: var(--deep-teal);
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 2;
+        }
+
+        .footer-info {
+            font-size: 1rem;
+            color: var(--olive);
+            margin-top: 30px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .card {
+                padding: 25px;
+            }
+
+            .principle-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-pattern"></div>
+    
+    <header>
+        <div class="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+        <h1>Ramadan Health Coach</h1>
+        <p class="tagline">Fast, Don't Feast</p>
+        <p class="subtitle">Your guide to maintaining optimal health through mindful fasting during the blessed month of Ramadan</p>
+    </header>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-button active" onclick="showTab('principles')">Core Principles</button>
+            <button class="tab-button" onclick="showTab('nutrition')">Nutrition Guide</button>
+            <button class="tab-button" onclick="showTab('hydration')">Hydration</button>
+            <button class="tab-button" onclick="showTab('exercise')">Physical Activity</button>
+            <button class="tab-button" onclick="showTab('schedule')">Daily Schedule</button>
+            <button class="tab-button" onclick="showTab('mistakes')">Common Mistakes</button>
+        </div>
+
+        <!-- Core Principles Section -->
+        <div id="principles" class="content-section active">
+            <div class="card">
+                <h2>The Philosophy of Fasting, Not Feasting</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 25px;">Ramadan is a sacred month of spiritual purification, self-discipline, and physical detoxification. The essence of fasting is lost when we turn nights into lavish feasts. True health in Ramadan comes from moderation, mindfulness, and honoring the spirit of the fast.</p>
+
+                <div class="warning-box">
+                    <strong>Remember:</strong>
+                    <p>Ramadan is not a month where we simply shift our eating from day to night. It is a month of reducing overall consumption, cultivating gratitude, and reconnecting with our bodies' natural rhythms.</p>
+                </div>
+
+                <div class="principle-grid">
+                    <div class="principle-card">
+                        <h4>Spiritual Focus</h4>
+                        <p>The primary purpose of Ramadan is spiritual growth through fasting, prayer, and reflection—not food indulgence.</p>
+                    </div>
+
+                    <div class="principle-card">
+                        <h4>Metabolic Rest</h4>
+                        <p>Fasting gives your digestive system a much-needed break, allowing cellular repair and detoxification.</p>
+                    </div>
+
+                    <div class="principle-card">
+                        <h4>Mindful Eating</h4>
+                        <p>Break your fast with intention, gratitude, and awareness of your body's true needs.</p>
+                    </div>
+
+                    <div class="principle-card">
+                        <h4>Quality Over Quantity</h4>
+                        <p>Focus on nutrient-dense, wholesome foods rather than heavy, processed, or excessive portions.</p>
+                    </div>
+
+                    <div class="principle-card">
+                        <h4>Prophetic Guidance</h4>
+                        <p>Follow the Sunnah: "The son of Adam does not fill any vessel worse than his stomach."</p>
+                    </div>
+
+                    <div class="principle-card">
+                        <h4>Sustained Energy</h4>
+                        <p>Eat strategically to maintain stable energy levels for worship and daily activities.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>The Core Guidelines</h2>
+                
+                <h3>1. The 1/3 Rule</h3>
+                <p>The Prophet Muhammad (peace be upon him) taught us:</p>
+                <div class="highlight-box">
+                    <p style="font-style: italic; font-size: 1.15rem;">"A human being fills no worse vessel than his stomach. It is sufficient for a human being to eat a few mouthfuls to keep his spine straight. But if he must (fill it), then one third of food, one third for drink and one third for air." (Tirmidhi)</p>
+                </div>
+                <p>Apply this principle at Iftar and Suhoor. Your stomach should never feel uncomfortably full.</p>
+
+                <h3>2. Break Your Fast Gently</h3>
+                <ul>
+                    <li>Start with dates and water (following the Prophetic tradition)</li>
+                    <li>Pray Maghrib before eating your main meal</li>
+                    <li>Allow 15-20 minutes for your body to register the initial food</li>
+                    <li>Then eat a moderate, balanced meal—not a feast</li>
+                </ul>
+
+                <h3>3. Avoid the Iftar Trap</h3>
+                <div class="warning-box">
+                    <strong>The Iftar Trap:</strong>
+                    <p>Many people break their fast with such large quantities that they experience digestive distress, lethargy, and weight gain rather than the health benefits fasting provides. Don't undo 15 hours of fasting with 2 hours of overeating.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nutrition Section -->
+        <div id="nutrition" class="content-section">
+            <div class="card">
+                <h2>Nutrition Strategy for Ramadan</h2>
+
+                <h3>Iftar: Breaking the Fast</h3>
+                <div class="meal-plan">
+                    <h4>Optimal Iftar Structure</h4>
+                    
+                    <div class="meal-time">
+                        <strong>Phase 1: Initial Break (At Maghrib Time)</strong>
+                        <ul>
+                            <li>3 dates with water or milk</li>
+                            <li>A small bowl of soup (lentil, vegetable, or light chicken broth)</li>
+                            <li>Fresh fruit or a small salad</li>
+                        </ul>
+                        <p><em>Stop here and pray Maghrib. This gives your body time to register food intake.</em></p>
+                    </div>
+
+                    <div class="meal-time">
+                        <strong>Phase 2: Main Meal (After Prayer, 20-30 minutes later)</strong>
+                        <ul>
+                            <li>Lean protein: grilled chicken, fish, legumes, or eggs (palm-sized portion)</li>
+                            <li>Complex carbohydrates: brown rice, whole wheat bread, quinoa (fist-sized portion)</li>
+                            <li>Vegetables: steamed, roasted, or fresh (fill half your plate)</li>
+                            <li>Healthy fats: olive oil, avocado, nuts (small amounts)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Foods to Emphasize</h3>
+                <ul>
+                    <li>Dates: Natural energy, fiber, and minerals</li>
+                    <li>Whole grains: Oats, brown rice, whole wheat for sustained energy</li>
+                    <li>Lean proteins: Fish, chicken, legumes, eggs for muscle maintenance</li>
+                    <li>Fresh fruits and vegetables: Vitamins, minerals, hydration</li>
+                    <li>Healthy fats: Olive oil, nuts, seeds, avocado</li>
+                    <li>Yogurt and probiotic foods: Support digestive health</li>
+                </ul>
+
+                <h3>Foods to Minimize or Avoid</h3>
+                <div class="warning-box">
+                    <strong>The Feast Culprits:</strong>
+                    <ul style="margin-top: 15px;">
+                        <li>Fried foods: samosas, pakoras, fried chicken (cause inflammation and lethargy)</li>
+                        <li>Excessive sweets: kunafa, baklava, sugary drinks (blood sugar crashes)</li>
+                        <li>Heavy cream-based dishes: cause digestive distress</li>
+                        <li>Refined carbohydrates: white rice, white bread (quick energy spikes and crashes)</li>
+                        <li>Caffeinated drinks at Iftar: interfere with sleep and hydration</li>
+                        <li>Salty foods: increase thirst during fasting hours</li>
+                    </ul>
+                </div>
+
+                <h3>Suhoor: The Pre-Dawn Meal</h3>
+                <div class="meal-plan">
+                    <h4>Strategic Suhoor Choices</h4>
+                    <p style="margin-bottom: 20px;">Suhoor is arguably more important than Iftar. Choose foods that provide sustained energy and hydration.</p>
+                    
+                    <ul>
+                        <li>Complex carbohydrates: Oatmeal, whole grain bread, sweet potato</li>
+                        <li>Protein: Eggs, Greek yogurt, cheese, nut butter</li>
+                        <li>Healthy fats: Avocado, nuts, seeds (help you feel full longer)</li>
+                        <li>Hydrating foods: Cucumber, watermelon, oranges, lettuce</li>
+                        <li>Fiber: Helps maintain stable blood sugar and prevents constipation</li>
+                    </ul>
+
+                    <div class="meal-time">
+                        <strong>Sample Suhoor Meal</strong>
+                        <ul>
+                            <li>Steel-cut oatmeal with banana, berries, and almond butter</li>
+                            <li>Two boiled eggs</li>
+                            <li>Fresh cucumber and tomato salad with olive oil</li>
+                            <li>A handful of raw nuts and dates</li>
+                            <li>Plenty of water</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>The Golden Rule</h3>
+                    <p style="font-size: 1.15rem;">If you wouldn't normally eat it for lunch or dinner, don't make it a staple during Ramadan. This is a month of discipline, not indulgence.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hydration Section -->
+        <div id="hydration" class="content-section">
+            <div class="card">
+                <h2>Hydration Protocol</h2>
+                
+                <div class="warning-box">
+                    <strong>Critical Importance:</strong>
+                    <p>Dehydration is the most common health challenge during Ramadan. Strategic hydration between Iftar and Suhoor is essential for maintaining energy, cognitive function, and overall health.</p>
+                </div>
+
+                <h3>The 8-8-8 Hydration Plan</h3>
+                <p style="font-size: 1.1rem; margin-bottom: 20px;">Aim for at least 8 glasses of water between Iftar and Suhoor, distributed as follows:</p>
+
+                <div class="meal-plan">
+                    <div class="meal-time">
+                        <strong>At Iftar (Maghrib) - 2 glasses</strong>
+                        <p>Start with 1-2 glasses of room temperature water with your dates</p>
+                    </div>
+
+                    <div class="meal-time">
+                        <strong>Between Iftar and Isha - 2 glasses</strong>
+                        <p>Sip water slowly while sitting or relaxing</p>
+                    </div>
+
+                    <div class="meal-time">
+                        <strong>After Taraweeh - 2 glasses</strong>
+                        <p>Rehydrate after prayers</p>
+                    </div>
+
+                    <div class="meal-time">
+                        <strong>Before bed - 1 glass</strong>
+                        <p>Drink water before sleeping</p>
+                    </div>
+
+                    <div class="meal-time">
+                        <strong>At Suhoor - 2-3 glasses</strong>
+                        <p>Hydrate well during your pre-dawn meal, but stop drinking 10 minutes before Fajr to avoid bathroom urgency</p>
+                    </div>
+                </div>
+
+                <h3>Hydration Best Practices</h3>
+                <ul>
+                    <li>Drink water slowly and consistently rather than chugging large amounts at once</li>
+                    <li>Keep a water bottle with you throughout non-fasting hours</li>
+                    <li>Add lemon, mint, or cucumber to water for variety and electrolytes</li>
+                    <li>Consume hydrating foods: watermelon, cucumbers, oranges, lettuce, yogurt</li>
+                    <li>Avoid excessive tea and coffee (diuretics that increase water loss)</li>
+                    <li>Monitor urine color: pale yellow indicates good hydration</li>
+                </ul>
+
+                <h3>What to Avoid</h3>
+                <div class="warning-box">
+                    <strong>Dehydration Triggers:</strong>
+                    <ul style="margin-top: 15px;">
+                        <li>Excessive caffeine: Maximum 1-2 cups of tea or coffee</li>
+                        <li>Sugary drinks: Cause rapid fluid loss and energy crashes</li>
+                        <li>Very salty foods at Suhoor: Increase thirst during fasting</li>
+                        <li>Carbonated beverages: Can cause bloating and don't hydrate effectively</li>
+                    </ul>
+                </div>
+
+                <h3>Coconut Water and Electrolytes</h3>
+                <p>Consider incorporating coconut water or homemade electrolyte drinks (water with lemon, salt, and honey) to replenish minerals lost during the fast.</p>
+            </div>
+        </div>
+
+        <!-- Exercise Section -->
+        <div id="exercise" class="content-section">
+            <div class="card">
+                <h2>Physical Activity During Ramadan</h2>
+                
+                <p style="font-size: 1.1rem; margin-bottom: 25px;">Maintaining physical activity during Ramadan is important for health, but timing and intensity must be adjusted thoughtfully.</p>
+
+                <h3>Best Times to Exercise</h3>
+
+                <div class="principle-grid">
+                    <div class="principle-card">
+                        <h4>Option 1: Before Iftar</h4>
+                        <p>30-60 minutes before breaking fast. Light to moderate intensity. Break fast immediately after.</p>
+                        <p><strong>Pro:</strong> Can use fat for fuel</p>
+                        <p><strong>Con:</strong> Requires discipline while fasting</p>
+                    </div>
+
+                    <div class="principle-card">
+                        <h4>Option 2: After Taraweeh</h4>
+                        <p>2-3 hours after Iftar, after Taraweeh prayers. Moderate to vigorous intensity possible.</p>
+                        <p><strong>Pro:</strong> Fully hydrated and fueled</p>
+                        <p><strong>Con:</strong> Late night timing</p>
+                    </div>
+
+                    <div class="principle-card">
+                        <h4>Option 3: After Suhoor</h4>
+                        <p>After pre-dawn meal, before Fajr. Light activity only.</p>
+                        <p><strong>Pro:</strong> Good for gentle movement</p>
+                        <p><strong>Con:</strong> Limited time window</p>
+                    </div>
+                </div>
+
+                <h3>Recommended Activities</h3>
+
+                <div class="meal-plan">
+                    <h4>During Fasting Hours</h4>
+                    <ul>
+                        <li>Walking: 20-30 minutes at moderate pace</li>
+                        <li>Light stretching and flexibility work</li>
+                        <li>Gentle yoga or Tai Chi</li>
+                        <li>Light household activities</li>
+                    </ul>
+                </div>
+
+                <div class="meal-plan">
+                    <h4>After Breaking Fast</h4>
+                    <ul>
+                        <li>Brisk walking or jogging</li>
+                        <li>Strength training (reduced volume)</li>
+                        <li>Swimming</li>
+                        <li>Cycling</li>
+                        <li>Sports activities</li>
+                    </ul>
+                </div>
+
+                <h3>Exercise Guidelines for Ramadan</h3>
+                <ul>
+                    <li>Reduce intensity by 20-30% compared to normal training</li>
+                    <li>Shorten workout duration if needed</li>
+                    <li>Focus on maintaining fitness rather than making gains</li>
+                    <li>Listen to your body—rest when needed</li>
+                    <li>Stay cool and avoid exercising in extreme heat while fasting</li>
+                    <li>If you feel dizzy, weak, or unwell, stop immediately</li>
+                </ul>
+
+                <div class="warning-box">
+                    <strong>Warning Signs to Stop:</strong>
+                    <ul style="margin-top: 15px;">
+                        <li>Dizziness or lightheadedness</li>
+                        <li>Excessive fatigue or weakness</li>
+                        <li>Chest pain or difficulty breathing</li>
+                        <li>Severe headache</li>
+                        <li>Nausea</li>
+                    </ul>
+                    <p style="margin-top: 15px;">If you experience any of these, stop exercising and rest. Break your fast if needed—health takes precedence.</p>
+                </div>
+
+                <h3>The Taraweeh Advantage</h3>
+                <div class="highlight-box">
+                    <p>The Taraweeh prayers themselves provide significant physical activity—approximately 20 minutes of standing, bowing, and prostrating. This is a form of mindful movement that benefits both body and soul.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Schedule Section -->
+        <div id="schedule" class="content-section">
+            <div class="card">
+                <h2>Optimal Daily Schedule</h2>
+                
+                <p style="font-size: 1.1rem; margin-bottom: 25px;">A well-structured schedule helps you maximize the benefits of Ramadan while maintaining health and energy.</p>
+
+                <div class="meal-plan">
+                    <h4>Sample Ramadan Day</h4>
+
+                    <div class="meal-time">
+                        <strong>3:30 AM - Wake for Suhoor</strong>
+                        <ul>
+                            <li>Wake up with enough time to eat mindfully</li>
+                            <li>Perform Wudu (ritual washing) to fully awaken</li>
+                        </ul>
+                    </div>
+
+                    <div class="meal-time">
+                        <strong>3:45 AM - Eat Suhoor</strong>
+                        <ul>
+                            <li>Balanced meal with complex carbs, protein, healthy fats</li>
+                            <li>Hydrate well (2-3 glasses of water)</li>
+                            <li>Eat slowly and mindfully</li>
+                            <li>Stop eating 10-15 minutes before Fajr Adhan</li>
+                        </ul>
+                    </div>
+
+                    <div class="meal-time">
+                        <strong>4:30 AM - Fajr Prayer</strong>
+                        <ul>
+                            <li>Pray Fajr</li>
+                            <li>Remain in dhikr and Quran recitation if possible</li>
+                        </ul>
+                    </div>
+
+                    <div class="meal-time">
+                        <strong>5:00 AM - 7:00 AM - Rest or Light Activity</strong>
+                        <ul>
+                            <li>Option 1: Return to sleep for 1-2 hours</li>
+                            <li>Option 2: Light stretching, reading Quran, or productive work</li>
+                        </ul>
+                    </div>
+
+                    <div class="meal-time">
+                        <strong>7:00 AM - 5:00 PM - Daytime Routine</strong>
+                        <ul>
+                            <li>Work, school, or daily responsibilities</li>
+                            <li>Pace yourself—avoid overexertion</li>
+                            <li>Take short rest breaks if possible</li>
+                            <li>Pray Dhuhr and Asr on time</li>
+                            <li>Engage in Quran recitation and reflection</li>
+                        </ul>
+                    </div>
+
+                    <div class="meal-time">
+                        <strong>5:00 PM - 6:30 PM - Pre-Iftar Preparation</strong>
+                        <ul>
+                            <li>Rest and conserve energy</li>
+                            <li>Make dua and engage in dhikr</li>
+                            <li>Prepare Iftar items (if applicable)</li>
+                            <li>Optional: Light walk or exercise 30-45 minutes before Iftar</li>
+                        </ul>
+                    </div>
+
+                    <div class="meal-time">
+                        <strong>6:45 PM - Break Fast at Maghrib</strong>
+                        <ul>
+                            <li>Break fast with dates and water</li>
+                            <li>Make dua—this is a blessed time</li>
+                            <li>Pray Maghrib before eating main meal</li>
+                        </ul>
+                    </div>
+
+                    <div class="meal-time">
+                        <strong>7:15 PM - Main Iftar Meal</strong>
+                        <ul>
+                            <li>Eat balanced, moderate meal</li>
+                            <li>Follow the 1/3 rule</li>
+                            <li>Eat slowly and mindfully</li>
+                        </ul>
+                    </div>
+
+                    <div class="meal-time">
+                        <strong>8:00 PM - 8:30 PM - Light Activity</strong>
+                        <ul>
+                            <li>Gentle walk to aid digestion</li>
+                            <li>Family time</li>
+                            <li>Hydrate consistently</li>
+                        </ul>
+                    </div>
+
+                    <div class="meal-time">
+                        <strong>8:30 PM - Isha and Taraweeh</strong>
+                        <ul>
+                            <li>Pray Isha</li>
+                            <li>Attend or pray Taraweeh</li>
+                            <li>Engage in community worship</li>
+                        </ul>
+                    </div>
+
+                    <div class="meal-time">
+                        <strong>10:00 PM - 11:00 PM - Evening Routine</strong>
+                        <ul>
+                            <li>Light, healthy snack if needed (fruit, nuts)</li>
+                            <li>Hydrate (2-3 glasses of water)</li>
+                            <li>Quran recitation or Islamic learning</li>
+                            <li>Option: Exercise 2-3 hours after Iftar</li>
+                        </ul>
+                    </div>
+
+                    <div class="meal-time">
+                        <strong>11:00 PM - Sleep</strong>
+                        <ul>
+                            <li>Aim for at least 6-7 hours of sleep</li>
+                            <li>Create a calm, dark sleeping environment</li>
+                            <li>Avoid screens 30 minutes before bed</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Schedule Adjustment Tips</h3>
+                <ul>
+                    <li>First few days: Allow your body to adjust gradually</li>
+                    <li>Weekends: Try to maintain consistent sleep schedule</li>
+                    <li>Work days: Consider afternoon power naps (15-20 minutes) if possible</li>
+                    <li>Last 10 nights: Adjust schedule for increased worship (Laylatul Qadr)</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <h3>Sleep Priority</h3>
+                    <p style="font-size: 1.1rem;">Adequate sleep is crucial during Ramadan. If you must choose, prioritize sleep over late-night eating or entertainment. Your body needs rest to handle the fasting hours.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Common Mistakes Section -->
+        <div id="mistakes" class="content-section">
+            <div class="card">
+                <h2>Common Mistakes to Avoid</h2>
+                
+                <p style="font-size: 1.1rem; margin-bottom: 25px;">Many well-intentioned Muslims fall into these traps during Ramadan. Awareness is the first step to avoiding them.</p>
+
+                <h3>1. Overeating at Iftar</h3>
+                <div class="warning-box">
+                    <strong>The Problem:</strong>
+                    <p>Breaking the fast with excessive quantities of food, especially heavy, fried, and rich dishes. This leads to digestive distress, weight gain, lethargy, and difficulty in performing Taraweeh prayers.</p>
+                    <strong style="margin-top: 15px; display: block;">The Solution:</strong>
+                    <p>Follow the two-phase Iftar approach: dates and soup first, pray Maghrib, then eat a moderate main meal. Stop when you're 80% full.</p>
+                </div>
+
+                <h3>2. Skipping Suhoor</h3>
+                <div class="warning-box">
+                    <strong>The Problem:</strong>
+                    <p>Many people skip Suhoor due to lack of appetite or laziness. This leads to extreme hunger, low energy, difficulty concentrating, and increased likelihood of overeating at Iftar.</p>
+                    <strong style="margin-top: 15px; display: block;">The Solution:</strong>
+                    <p>Wake up for Suhoor even if you're not hungry. Eat something light and nutritious. The Prophet (peace be upon him) emphasized: "Take Suhoor, for in Suhoor there is blessing."</p>
+                </div>
+
+                <h3>3. Consuming Too Much Sugar</h3>
+                <div class="warning-box">
+                    <strong>The Problem:</strong>
+                    <p>Excessive sweets and sugary drinks cause rapid blood sugar spikes followed by crashes, leading to increased hunger, fatigue, and mood swings during fasting hours.</p>
+                    <strong style="margin-top: 15px; display: block;">The Solution:</strong>
+                    <p>Limit sweets to small portions 2-3 times per week maximum. Choose natural sugars from fruits and dates. Avoid sugary drinks entirely.</p>
+                </div>
+
+                <h3>4. Inadequate Hydration</h3>
+                <div class="warning-box">
+                    <strong>The Problem:</strong>
+                    <p>Not drinking enough water between Iftar and Suhoor leads to headaches, fatigue, constipation, kidney stress, and difficulty concentrating.</p>
+                    <strong style="margin-top: 15px; display: block;">The Solution:</strong>
+                    <p>Follow the 8-8-8 plan: 8 glasses of water distributed throughout non-fasting hours. Keep water visible as a reminder.</p>
+                </div>
+
+                <h3>5. Sleeping Immediately After Suhoor</h3>
+                <div class="warning-box">
+                    <strong>The Problem:</strong>
+                    <p>Lying down immediately after eating can cause acid reflux, disrupted sleep, and digestive discomfort.</p>
+                    <strong style="margin-top: 15px; display: block;">The Solution:</strong>
+                    <p>Stay upright for at least 30-45 minutes after Suhoor. Pray Fajr, engage in light activity, or sit upright before returning to bed.</p>
+                </div>
+
+                <h3>6. Becoming Sedentary</h3>
+                <div class="warning-box">
+                    <strong>The Problem:</strong>
+                    <p>Completely abandoning physical activity leads to muscle loss, decreased metabolism, weight gain, and low energy.</p>
+                    <strong style="martin-top: 15px; display: block;">The Solution:</strong>
+                    <p>Maintain light to moderate activity. Even a daily 20-minute walk makes a significant difference. Adjust intensity but don't eliminate movement.</p>
+                </div>
+
+                <h3>7. Excessive Caffeine</h3>
+                <div class="warning-box">
+                    <strong>The Problem:</strong>
+                    <p>Drinking multiple cups of tea or coffee, especially at Suhoor, acts as a diuretic (increases urination) and causes dehydration during fasting hours. Caffeine dependency can also cause severe withdrawal headaches.</p>
+                    <strong style="margin-top: 15px; display: block;">The Solution:</strong>
+                    <p>Gradually reduce caffeine in the weeks before Ramadan. During Ramadan, limit to 1-2 cups of tea or coffee, preferably after Iftar, not at Suhoor.</p>
+                </div>
+
+                <h3>8. Staying Up All Night</h3>
+                <div class="warning-box">
+                    <strong>The Problem:</strong>
+                    <p>Many people stay awake until Fajr, socializing or watching TV, then sleep through much of the day. This disrupts circadian rhythms, makes fasting harder, and wastes daylight hours that could be productive.</p>
+                    <strong style="margin-top: 15px; display: block;">The Solution:</strong>
+                    <p>Prioritize sleep. Go to bed by 11 PM if possible. Wake for Suhoor, pray Fajr, then rest until your normal wake time. Quality sleep makes fasting much easier.</p>
+                </div>
+
+                <h3>9. Making Ramadan About Food</h3>
+                <div class="warning-box">
+                    <strong>The Problem:</strong>
+                    <p>Spending excessive time planning, preparing, shopping for, and discussing elaborate meals shifts focus from spiritual growth to culinary indulgence. This defeats the purpose of fasting.</p>
+                    <strong style="margin-top: 15px; display: block;">The Solution:</strong>
+                    <p>Keep meals simple and nutritious. Spend the time and energy you save on Quran, prayer, dhikr, and acts of charity. Remember: Fast, don't feast.</p>
+                </div>
+
+                <h3>10. Not Planning Ahead</h3>
+                <div class="warning-box">
+                    <strong>The Problem:</strong>
+                    <p>Lack of preparation leads to poor food choices, missed Suhoor, inadequate hydration, and stress.</p>
+                    <strong style="margin-top: 15px; display: block;">The Solution:</strong>
+                    <p>Meal prep on weekends. Keep healthy snacks available. Set multiple alarms for Suhoor. Have a water bottle always visible. Plan your schedule in advance.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Daily Health Checklist</h2>
+                
+                <div class="checklist">
+                    <h3 style="margin-bottom: 20px; color: var(--deep-teal);">Check off each day to maintain healthy Ramadan habits:</h3>
+                    
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check1">
+                        <label for="check1">Woke up for Suhoor and ate a balanced meal</label>
+                    </div>
+
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check2">
+                        <label for="check2">Drank at least 8 glasses of water between Iftar and Suhoor</label>
+                    </div>
+
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check3">
+                        <label for="check3">Broke fast with dates and water, then prayed before main meal</label>
+                    </div>
+
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check4">
+                        <label for="check4">Followed the 1/3 rule at Iftar (did not overfill my stomach)</label>
+                    </div>
+
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check5">
+                        <label for="check5">Avoided excessive fried foods and sweets</label>
+                    </div>
+
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check6">
+                        <label for="check6">Ate plenty of fruits and vegetables</label>
+                    </div>
+
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check7">
+                        <label for="check7">Engaged in at least 20 minutes of physical activity</label>
+                    </div>
+
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check8">
+                        <label for="check8">Got at least 6 hours of sleep</label>
+                    </div>
+
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check9">
+                        <label for="check9">Limited caffeine to 1-2 cups (not at Suhoor)</label>
+                    </div>
+
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check10">
+                        <label for="check10">Prioritized spiritual activities over food preparation/consumption</label>
+                    </div>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 30px;">
+                    <h3>Remember:</h3>
+                    <p style="font-size: 1.15rem;">The goal of Ramadan is not perfection, but progress. Each healthy choice you make is an act of worship. Be patient with yourself, and focus on the spiritual and physical benefits of this blessed month.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-quote">
+                "O you who believe! Fasting is prescribed for you as it was prescribed for those before you, that you may become righteous."
+                <div style="margin-top: 10px; font-size: 1.1rem; color: var(--olive);">— Quran 2:183</div>
+            </div>
+
+            <div class="highlight-box" style="margin: 30px auto;">
+                <h3 style="color: var(--deep-teal); margin-bottom: 15px;">The Balanced Middle Path</h3>
+                <p style="font-size: 1.1rem;">Ramadan teaches us balance—between body and soul, discipline and compassion, fasting and nourishment. Embrace the fast as a means of purification, not deprivation. Honor your body as an amanah (trust) from Allah by treating it with care and wisdom.</p>
+            </div>
+
+            <div class="footer-info">
+                <p><strong>Ramadan Health Coach</strong></p>
+                <p>Developed by The Balanced Middle Path Academy</p>
+                <p style="margin-top: 20px; font-size: 0.9rem;">Consult with a healthcare provider before making significant dietary or exercise changes, especially if you have medical conditions.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+
+            // Smooth scroll to top of content
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Add smooth scroll behavior for internal navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Make checklist items interactive
+            const checkboxes = document.querySelectorAll('.checklist-item input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    if (this.checked) {
+                        this.parentElement.style.backgroundColor = 'rgba(139, 157, 131, 0.2)';
+                    } else {
+                        this.parentElement.style.backgroundColor = '';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
